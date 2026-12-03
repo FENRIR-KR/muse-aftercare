@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUSE CLINIC 시술 후 안내</title>
+<style>:root{--bg:#fdfbf8;--ink:#2e2724;--tx:#4a423d;--sub:#8f857d;--gold:#8a6d55;--gold2:#b8955f;--line:#e8ded2;--red:#8c3f38;--soft:#f6efe8}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all}
+.hero{background:#2f2925;color:#efe6da;text-align:center;padding:26px 18px 22px;border-bottom:3px solid var(--gold2)}
+.hero .logo{font-family:"Times New Roman",serif;letter-spacing:.32em;color:#d4b98a;font-size:15px}.hero h1{font-family:"AppleMyungjo","Nanum Myeongjo",serif;font-weight:400;font-size:22px;margin-top:8px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 48px}
+.lead{font-size:14px;text-align:center;color:var(--sub)}
+.picker{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin-top:14px}
+.grp{font-size:12px;color:var(--gold);font-weight:600;margin:8px 2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--tx);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:26px 0 6px}
+.multi{margin-top:16px;font-size:13.5px;color:var(--red);background:var(--soft);padding:12px 14px;border-radius:12px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:16px;overflow:hidden}
+.pc .ph{padding:16px 18px 12px;border-bottom:1px solid var(--line)}.pc .cat{font-size:11.5px;color:var(--gold);letter-spacing:.04em}
+.pc h2{font-family:"AppleMyungjo","Nanum Myeongjo",serif;color:var(--ink);font-size:21px;font-weight:400;margin-top:2px}.pc .s{font-size:12px;color:var(--sub);margin-top:2px}
+.sum{display:flex;gap:8px;margin-top:10px}.sum div{flex:1;background:var(--soft);border-radius:10px;padding:8px 10px}.sum small{display:block;font-size:11px;color:var(--sub)}.sum b{font-size:15px;color:var(--ink)}
+.sec{padding:12px 18px 4px}.sec+.sec{border-top:1px dashed var(--line)}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-bottom:6px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#efe4d6;color:var(--gold)}
+.tag.ok{background:#e7efe6;color:#4d6b49}.tag.nx{background:#e6ecf3;color:#46607e}.tag.al{background:#f6e3e0;color:var(--red)}
+ul{list-style:none}li{position:relative;padding-left:15px;margin-bottom:7px;font-size:15px}li:before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;transform:rotate(45deg);background:#b89a7a}
+.sec.al li:before{background:#a0524a}.note{font-size:13px;background:var(--soft);padding:8px 12px;border-radius:8px;margin:0 18px 14px}
+.box2{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px 8px}.box2 h3{font-family:"AppleMyungjo",serif;font-weight:400;color:var(--ink);font-size:17px;margin-bottom:8px}
+.alert{border-left:4px solid #a0524a;background:var(--soft)}.alert h3{color:var(--red)}.alert li:before{background:#a0524a}
+.hint{font-size:12px;color:var(--sub);margin-bottom:8px}
+.cal{display:flex;gap:8px;margin-bottom:12px}.cal input{flex:1;min-width:0;font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--tx)}.cal button{font:inherit;font-size:14px;background:var(--gold);color:#fff;border:0;border-radius:10px;padding:0 16px}
+.kakao{display:block;margin-top:20px;text-align:center;background:#FEE500;color:#191600;text-decoration:none;padding:14px;border-radius:12px;font-size:15px;font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}
+.bar .lb{font-size:12px;color:var(--sub)}.bar .nm{flex:1;font-size:14.5px;color:var(--ink);font-weight:600}
+.bar button,.done{font:inherit;font-size:13px;border:1px solid var(--gold);color:var(--gold);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.done{display:block;width:100%;margin:12px 0 6px;background:var(--gold);color:#fff;padding:10px;font-size:14px;border-radius:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:13.5px;border:0;background:#efe7dc;color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}.tabs button.all{font-weight:600}
+.src{display:inline-block;font-size:11px;color:var(--gold);background:#f4ece1;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.sums{display:flex;flex-direction:column;gap:6px;margin-top:10px}.sums div{display:flex;justify-content:space-between;background:var(--soft);border-radius:10px;padding:7px 12px;font-size:13.5px}.sums b{color:var(--ink)}.sums span{color:var(--sub)}
+li.tp{padding-left:15px}li.tp>b{color:var(--ink)}.tpn{font-size:11px;color:#a0524a;background:#f6e3e0;border-radius:6px;padding:0 6px;margin-left:4px}
+ul.sub{margin-top:6px;background:var(--soft);border-radius:10px;padding:8px 10px 2px}ul.sub li{font-size:14px;padding-left:0;margin-bottom:7px}ul.sub li:before{display:none}
+.who{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.callbtn{display:block;margin:6px 0 10px;text-align:center;background:#FEE500;color:#191600;text-decoration:none;padding:12px;border-radius:10px;font-size:14.5px;font-weight:600}
+.kk{font-size:14.5px;margin:4px 0 10px}.kk b{color:var(--ink)}
+.foot{text-align:center;font-family:"AppleMyungjo",serif;color:var(--gold);font-size:14px;margin-top:18px}</style></head><body>
+<div class="hero"><div class="logo">MUSE CLINIC</div><h1 data-t="title"></h1></div>
+<div class="wrap"><p class="lead" id="lead">카드에 체크된 시술을 똑같이 선택해 주세요.<br>여러 개를 선택할 수 있어요.</p>
+<div id="pickwrap"></div><div id="tabs" class="tabs"></div><div id="list"></div>
+<div class="box2" id="combox"><h3 data-t="common"></h3><ul id="cl"></ul></div>
+<div class="box2 alert"><h3 data-t="em"></h3><ul id="el"></ul><p class="kk">카카오톡에서 <b>'뮤즈클리닉 강남'</b> 채널을 검색해 문의해 주세요.</p></div>
+<p class="foot" data-t="foot"></p></div>
+<script>
+const DATA=[{"id": "cat_botox", "t": "보톡스", "common": [], "items": [{"id": "botox", "t": "보톡스", "s": "턱·광대·측두근·침샘·바디", "eff": "2~4주 후", "dur": "3~6개월", "today": ["염색과 두피 클리닉은 삼가 주세요.", "지혈을 위해 붙여 드린 듀오덤(상처 보호 패치)은 5분 후 떼어 주세요."], "periods": [{"t": "1주일 동안", "i": ["딱딱하거나 질긴 음식은 피해 주세요.", "승모근 등 바디 보톡스는 무거운 짐 들기, 한쪽으로 가방 메기 등 팔 근육을 많이 쓰는 행동을 피해 주세요.", "종아리 보톡스는 하이힐, 계단 오르기 등 다리 근육을 많이 쓰는 행동을 피해 주세요."]}], "care": ["침샘 보톡스는 귀밑샘에만 시술해요. 입마름이 생길 수 있으니 물을 충분히 드셔 주세요."], "normal": ["주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "wrinkle", "t": "주름보톡스·타이트닝", "s": "더모톡신 포함", "eff": "1~2주 후", "dur": "2~3개월", "today": ["주사 부위가 모기 물린 자국처럼 볼록할 수 있어요. 2시간 이내에 가라앉으니 누르거나 비비지 말아 주세요.", "지혈을 위해 붙여 드린 듀오덤(상처 보호 패치)은 5분 후 떼어 주세요."], "periods": [], "care": [], "normal": ["눈이 무겁게 느껴질 수 있지만 시간이 지나면 나아집니다.", "주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": ["시술일 기준 2주 이내에 내원하시면 추가 비용으로 리터치가 가능합니다. 국산 9,900원 / 수입산 22,000원 (기간이 지나면 불가)"], "call": [], "note": ""}]}, {"id": "cat_filler", "t": "필러", "common": [], "items": [{"id": "filler", "t": "필러", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "2주 동안", "i": ["시술 부위에 큰 압력이 가해지지 않도록 해 주세요."]}], "care": ["필러를 3cc 이상 맞아 항생제를 처방받으셨다면, 안내받은 대로 복용해 주세요."], "normal": ["주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": ["형태를 다시 잡고 싶으시면 2주 이내에 내원해 주세요. 압력을 가해 형태를 다시 잡아 드립니다.", "남은 필러는 결제일로부터 1년 이내에 사용하실 수 있으며, 1년이 지나면 소멸됩니다."], "call": ["시술 부위에 심한 통증이 있거나 피부색이 변하면 최대한 빨리 연락 주세요."], "note": ""}, {"id": "hyal", "t": "히알루로니다제", "s": "필러 녹이는 주사", "eff": "", "dur": "", "today": [], "periods": [], "care": [], "normal": ["주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": ["필러 시술은 최소 1주일 후부터 가능합니다."], "call": ["시술 후 알레르기 반응이 생길 수 있어요. 가려움, 두드러기, 심한 붓기가 나타나면 바로 연락 주세요."], "note": ""}]}, {"id": "cat_collagen", "t": "콜라겐 부스터", "common": [], "items": [{"id": "radiesse", "t": "레디어스", "s": "", "eff": "", "dur": "12~18개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요."], "periods": [{"t": "5일 동안", "i": ["하루 5회, 한 번에 5분씩 시술 부위를 가볍게 마사지해 주세요."]}, {"t": "1주일 동안", "i": ["붙여 드린 듀오덤(상처 보호 패치)은 1주일간 부착하고, 하루 한 번 새것으로 교체해 주세요."]}], "care": ["딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["시술 부위와 주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "celldmv", "t": "셀르디엠V", "s": "", "eff": "", "dur": "6~8개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요."], "periods": [{"t": "5일 동안", "i": ["하루 5회, 한 번에 5분씩 시술 부위를 가볍게 마사지해 주세요."]}, {"t": "1주일 동안", "i": ["붙여 드린 듀오덤(상처 보호 패치)은 1주일간 부착하고, 하루 한 번 새것으로 교체해 주세요."]}], "care": ["딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["시술 부위와 주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "gouri", "t": "고우리", "s": "", "eff": "1~2주 후", "dur": "6~12개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요."], "periods": [{"t": "1주일 동안", "i": ["붙여 드린 듀오덤(상처 보호 패치)은 1주일간 부착하고, 하루 한 번 새것으로 교체해 주세요."]}], "care": ["딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["시술 부위와 주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "lituofine", "t": "리투오 파인", "s": "", "eff": "1~2주 후", "dur": "3~6개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요."], "periods": [{"t": "1주일 동안", "i": ["붙여 드린 듀오덤(상처 보호 패치)은 1주일간 부착하고, 하루 한 번 새것으로 교체해 주세요."]}], "care": ["감염 예방을 위해 시술 부위를 손으로 만지거나 강하게 문지르지 마세요.", "딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["시술 부위와 주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}]}, {"id": "cat_skin", "t": "스킨부스터·재생", "common": [], "items": [{"id": "skin", "t": "피부주사", "s": "PDRN 연어재생·올리디아 스킨·릴리이드 M·리쥬란·쥬베룩 스킨", "eff": "1~2주 후", "dur": "2~3개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요.", "발라 드린 연고는 항생제 연고예요. 흡수된 후에는 세안과 화장이 모두 가능합니다."], "periods": [{"t": "3~5일 동안", "i": ["레티놀, 고농도 비타민C 등 자극적인 기능성 제품은 쉬고, 수분·재생 크림을 듬뿍 발라 주세요."]}], "care": ["감염 예방을 위해 시술 부위를 손으로 만지거나 강하게 문지르지 마세요.", "딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["주사 부위가 모기 물린 자국처럼 볼록할 수 있어요. 2일 이내에 가라앉으니 누르거나 비비지 말아 주세요.", "주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": ["처음 3회를 한 달 간격으로 받으시면 개인차는 있지만 유지 기간이 길어집니다."], "call": [], "note": ""}, {"id": "skinvive", "t": "스킨바이브", "s": "", "eff": "1~2주 후", "dur": "3~6개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요.", "발라 드린 연고는 항생제 연고예요. 흡수된 후에는 세안과 화장이 모두 가능합니다."], "periods": [{"t": "3~5일 동안", "i": ["레티놀, 고농도 비타민C 등 자극적인 기능성 제품은 쉬고, 수분·재생 크림을 듬뿍 발라 주세요."]}], "care": ["딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["깊은 피부층에 시술해 올록볼록한 자국(엠보싱)은 거의 보이지 않아요. 혹시 보이면 손으로 가볍게 마사지해 주세요.", "주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "ecm", "t": "ECM 스킨부스터", "s": "리투오·셀르디엠·티시보", "eff": "1~2주 후", "dur": "3~6개월", "today": ["음주, 흡연, 격한 운동은 피해 주세요.", "발라 드린 연고는 항생제 연고예요. 흡수된 후에는 세안과 화장이 모두 가능합니다."], "periods": [{"t": "3~5일 동안", "i": ["레티놀, 고농도 비타민C 등 자극적인 기능성 제품은 쉬고, 수분·재생 크림을 듬뿍 발라 주세요."]}], "care": ["감염 예방을 위해 시술 부위를 손으로 만지거나 강하게 문지르지 마세요.", "딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "microneedle", "t": "마이크로니들링", "s": "", "eff": "1~2주 후", "dur": "", "today": ["음주, 흡연, 격한 운동은 피해 주세요.", "발라 드린 연고는 항생제 연고예요. 흡수된 후에는 세안과 화장이 모두 가능합니다."], "periods": [{"t": "3~5일 동안", "i": ["레티놀, 고농도 비타민C 등 자극적인 기능성 제품은 쉬고, 수분·재생 크림을 듬뿍 발라 주세요."]}], "care": ["붉은기나 열감이 느껴지면 5~10분간 가볍게 냉찜질해 주세요.", "감염 예방을 위해 시술 부위를 손으로 만지거나 강하게 문지르지 마세요.", "딱지가 생기면 억지로 떼지 말고 자연스럽게 떨어지도록 두세요."], "normal": ["시술 부위와 주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": ["1~2개월 간격으로 3회 이상 시술을 권장합니다."], "call": [], "note": ""}]}, {"id": "cat_device", "t": "레이저·장비", "common": [], "items": [{"id": "ulthera", "t": "울쎄라", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "1주일 동안", "i": ["스크럽과 기능성 화장품은 1주일 후부터 사용해 주세요."]}], "care": ["색소침착 예방을 위해 자외선 차단제를 꼼꼼히 발라 주세요.", "피부 장벽이 일시적으로 약해질 수 있어요. 보습제를 수시로 덧발라 건조함을 막아 주세요.", "각질과 딱지는 억지로 떼지 마세요."], "normal": [], "next": [], "call": [], "note": ""}, {"id": "thermage", "t": "써마지", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "1주일 동안", "i": ["스크럽과 기능성 화장품은 1주일 후부터 사용해 주세요."]}], "care": ["색소침착 예방을 위해 자외선 차단제를 꼼꼼히 발라 주세요.", "피부 장벽이 일시적으로 약해질 수 있어요. 보습제를 수시로 덧발라 건조함을 막아 주세요.", "각질과 딱지는 억지로 떼지 마세요."], "normal": [], "next": [], "call": [], "note": ""}, {"id": "laserlift", "t": "레이저 리프팅", "s": "", "eff": "3~4주에 걸쳐 서서히", "dur": "", "today": [], "periods": [{"t": "1주일 동안", "i": ["스크럽과 기능성 화장품은 1주일 후부터 사용해 주세요."]}], "care": ["색소침착 예방을 위해 자외선 차단제를 꼼꼼히 발라 주세요.", "피부 장벽이 일시적으로 약해질 수 있어요. 보습제를 수시로 덧발라 건조함을 막아 주세요.", "각질과 딱지는 억지로 떼지 마세요."], "normal": [], "next": [], "call": [], "note": ""}, {"id": "toning", "t": "토닝·카프리", "s": "", "eff": "1~2주 후", "dur": "", "today": [], "periods": [{"t": "1주일 동안", "i": ["스크럽과 기능성 화장품은 1주일 후부터 사용해 주세요."]}], "care": ["색소침착 예방을 위해 자외선 차단제를 꼼꼼히 발라 주세요.", "피부 장벽이 일시적으로 약해질 수 있어요. 보습제를 수시로 덧발라 건조함을 막아 주세요.", "각질과 딱지는 억지로 떼지 마세요."], "normal": [], "next": ["1~2주 간격으로 5회 이상 시술을 권장합니다."], "call": [], "note": ""}]}, {"id": "cat_thread", "t": "실리프팅", "common": [], "items": [{"id": "thread", "t": "실리프팅", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "1주일 동안", "i": ["붙여 드린 듀오덤(상처 보호 패치)은 1주일간 부착하고, 하루 한 번 새것으로 교체해 주세요."]}, {"t": "4주 동안", "i": ["입을 크게 벌리거나 강하게 마사지하지 마세요.", "코를 세게 풀거나 세게 비비지 마세요."]}], "care": ["처방받은 항생제는 안내받은 대로 복용해 주세요."], "normal": ["마취 주사의 영향으로 울퉁불퉁한 붓기가 있을 수 있어요.", "시술 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": ["실이 튀어나오면 만지지 마시고, 병원에 연락하신 뒤 내원해 주세요."], "note": ""}]}, {"id": "cat_body", "t": "바디·지방분해", "common": [], "items": [{"id": "lipo", "t": "지방분해주사", "s": "", "eff": "", "dur": "", "today": ["시술 15분 후부터 뭉친 부위를 마사지해 주세요.", "지혈을 위해 붙여 드린 듀오덤(상처 보호 패치)은 5분 후 떼어 주세요."], "periods": [{"t": "2~3일 동안", "i": ["물을 충분히 드셔 주세요."]}, {"t": "3일~1주일 동안", "i": ["부착해 드린 듀오덤은 붙여 두고, 하루 한 번 새것으로 교체해 주세요."]}], "care": ["약물이 많이 들어가 피와 섞여 샐 수 있어요. 그럴 땐 1~2분간 눌러 주신 뒤 새 테이프를 붙여 주세요."], "normal": ["주사 부위에 멍과 붓기가 생길 수 있으며, 시간이 지나면 가라앉습니다."], "next": [], "call": [], "note": ""}, {"id": "nuvijoo", "t": "뉴비쥬", "s": "턱밑 지방 주사", "eff": "3~4주 후", "dur": "", "today": [], "periods": [{"t": "2~3일 동안", "i": ["물을 충분히 드셔 주세요."]}], "care": ["시술 부위를 마사지하거나 강하게 누르고 문지르지 마세요."], "normal": ["주사 부위에 붓기, 멍, 통증이 1~2주 정도 이어질 수 있어요."], "next": ["1~2개월 간격으로 3회 이상 권장하며, 필요에 따라 최대 6회까지 진행할 수 있습니다."], "call": [], "note": ""}, {"id": "body", "t": "바디 레이저·울핏", "s": "", "eff": "", "dur": "", "today": [], "periods": [], "care": [], "normal": ["울핏 시술 때 바른 겔이 옷에 묻을 수 있지만 금방 마르니 걱정하지 않으셔도 됩니다."], "next": [], "call": [], "note": ""}]}, {"id": "cat_glp", "t": "체중 관리 주사", "common": [], "items": [{"id": "mounjaro", "t": "마운자로", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "매주 일정", "i": ["매주 같은 요일, 같은 시간에 주사해 주세요.", "놓친 지 4일(96시간) 이내라면 가능한 즉시 주사해 주세요.", "4일이 지났다면 이번 주는 건너뛰고 다음 일정에 맞춰 주세요."]}], "care": ["주사 전 알코올 스왑으로 꼭 소독해 주세요. 병원에서 제공되지 않으니 약국에서 구입해 주세요.", "복부, 허벅지, 팔 등 주사 부위를 매번 바꿔 주세요.", "멍이나 멍울이 있는 부위는 다음 주사 때 피해 주세요.", "강한 하체 운동 직후에는 허벅지 주사를 피하고, 주사 전후 1시간 이내에는 사우나와 뜨거운 샤워를 삼가 주세요.", "약물은 냉장 보관해 주세요."], "normal": ["붓기, 멍, 뭉침이 1~2주, 붓기는 최대 2~4주까지 이어질 수 있어요."], "next": [], "call": ["일정이 많이 벗어났다면 병원으로 문의해 주세요."], "note": ""}, {"id": "wegovy", "t": "위고비", "s": "", "eff": "", "dur": "", "today": [], "periods": [{"t": "매주 일정", "i": ["매주 같은 요일에, 되도록 같은 시간에 주사해 주세요.", "놓친 지 5일 이내라면 가능한 즉시 주사해 주세요.", "5일이 지났다면 이번 주는 건너뛰고 다음 일정에 맞춰 주세요."]}], "care": ["주사 전 알코올 스왑으로 꼭 소독해 주세요. 병원에서 제공되지 않으니 약국에서 구입해 주세요.", "복부, 허벅지, 팔 등 주사 부위를 매번 바꿔 주세요. 복부는 배꼽 주변 5cm 이내를 피해 주세요.", "멍이나 멍울이 있는 부위는 다음 주사 때 피해 주세요.", "강한 하체 운동 직후에는 허벅지 주사를 피하고, 주사 전후 1시간 이내에는 사우나와 뜨거운 샤워를 삼가 주세요.", "처음 사용 전에는 냉장(2~8℃) 보관, 개봉 후에는 30℃ 이하 실온 또는 냉장으로 최대 6주까지 보관할 수 있어요. 펜 뚜껑을 꼭 닫고, 얼었던 펜은 사용하지 마세요.", "1펜은 4회분이에요. 사용 후 펜 본체는 버리지 말고 보관해 주세요."], "normal": ["붓기, 멍, 뭉침이 1~2주, 붓기는 최대 2~4주까지 이어질 수 있어요."], "next": [], "call": ["2회 이상 놓쳤거나 일정이 많이 벗어났다면 병원으로 문의해 주세요."], "note": ""}]}],U={"title": "시술 후 안내", "lead": "받으신 시술을 선택하시면 해당 안내만 모아 보실 수 있습니다.", "hint": "선택하지 않으면 전체 시술 안내가 표시됩니다.", "multi": "여러 시술을 함께 받으셨다면, 기간이 다른 주의사항은 더 긴 기간을 기준으로 지켜 주세요.", "common": "모든 시술 공통 안내", "em": "이런 증상이 있으시면 바로 연락 주세요", "save": "다음 내원일 저장하기", "saveh": "다음 내원일이 정해졌다면 날짜를 선택해 휴대폰 캘린더에 저장해 두세요. 하루 전에 알림이 와요.", "btn": "캘린더에 저장", "kakao": "카카오톡 채널 추가하고 상담받기", "foot": "회복되시는 순간까지 함께하겠습니다.", "pick": "날짜를 선택해 주세요.", "ev": "뮤즈클리닉 강남점 내원", "alarm": "내일은 뮤즈클리닉 내원 권장일입니다", "cl": ["시술 당일에는 음주, 사우나, 격한 운동을 삼가 주세요.", "시술 부위는 손으로 자주 만지지 마시고 청결하게 유지해 주세요."], "el": ["통증이 점점 심해질 때", "피부색이 창백해지거나 보랏빛으로 변할 때", "열감과 함께 붓기가 계속 커질 때"], "clinic": "뮤즈클리닉 강남점"},Q=new URLSearchParams(location.search);
+let sel=new Set((Q.get('p')||'').split(',').filter(Boolean));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=U[e.dataset.t]);
+document.getElementById('cl').innerHTML=U.cl.map(i=>`<li>${esc(i)}</li>`).join('');document.getElementById('el').innerHTML=U.el.map(i=>`<li>${esc(i)}</li>`).join('');
+const ul=a=>`<ul>${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+const sec=(tag,cls,title,a)=>a&&a.length?`<div class="sec ${cls}"><h3><span class="tag ${cls}">${tag}</span>${esc(title)}</h3>${ul(a)}</div>`:'';
+function card(c,d){
+ const sum=(d.eff||d.dur)?`<div class="sum">${d.eff?`<div><small>효과가 나타나는 시점</small><b>${esc(d.eff)}</b></div>`:''}${d.dur?`<div><small>유지 기간 (개인차 있음)</small><b>${esc(d.dur)}</b></div>`:''}</div>`:'';
+ return `<section class="pc"><div class="ph"><div class="cat">${esc(c.t)}</div><h2>${esc(d.t)}</h2>${d.s?`<div class="s">${esc(d.s)}</div>`:''}${sum}</div>`
+ +sec('오늘','', '시술 당일',d.today)
+ +d.periods.map(p=>sec('기간','',p.t,p.i)).join('')
+ +sec('관리','', '이렇게 관리해 주세요',d.care)
+ +sec('안심','ok','이런 반응은 자연스러워요',d.normal)
+ +sec('다음','nx','다음 시술 안내',d.next)
+ +sec('주의','al','이럴 땐 바로 연락 주세요',d.call)
+ +(d.note?`<p class="note">${esc(d.note)}</p>`:'')+'</section>';}
+let editing=!sel.size, tab=null;
+const ALL=[];DATA.forEach(c=>c.items.forEach(d=>ALL.push({c,d})));
+const picked=()=>ALL.filter(x=>sel.has(x.d.id));
+function days(t){if(/매주/.test(t))return 9999;let m=t.match(/(\d+)\s*주/g),n=t.match(/(\d+)\s*일/g),v=0;
+ if(m)v=Math.max(v,...m.map(x=>parseInt(x)*7));if(n)v=Math.max(v,...n.map(x=>parseInt(x)));return v||0;}
+function merge(list){const m=new Map();list.forEach(([txt,src])=>{if(!m.has(txt))m.set(txt,[]);if(!m.get(txt).includes(src))m.get(txt).push(src);});return [...m.entries()];}
+const ulsrc=a=>`<ul>${a.map(([t,s])=>`<li>${esc(t)}<span class="src">${esc(s.join('·'))}</span></li>`).join('')}</ul>`;
+const secs=(tag,cls,title,a)=>a.length?`<div class="sec ${cls}"><h3><span class="tag ${cls}">${tag}</span>${esc(title)}</h3>${ulsrc(a)}</div>`:'';
+const TOPICS=[["duo","듀오덤",/듀오덤/],["mas","마사지",/마사지/],["bump","주사 자국",/볼록/],["bruise","멍·붓기",/멍과 붓기|붓기, 멍|붓기가|멍이나 붓기/],["water","물 섭취",/물을 충분히/]];
+const topicOf=t=>{const x=TOPICS.find(p=>p[2].test(t));return x?x[0]:null;};
+function overview(ps){
+ const SECS=[{k:'today',tag:'오늘',cls:'',t:'시술 당일'}];
+ const pl=new Set();ps.forEach(x=>x.d.periods.forEach(p=>pl.add(p.t)));
+ [...pl].sort((a,b)=>days(a)-days(b)).forEach(t=>SECS.push({k:'p:'+t,tag:'기간',cls:'',t}));
+ SECS.push({k:'care',tag:'관리',cls:'',t:'이렇게 관리해 주세요'},{k:'normal',tag:'안심',cls:'ok',t:'이런 반응은 자연스러워요'},{k:'next',tag:'다음',cls:'nx',t:'다음 시술 안내'},{k:'call',tag:'주의',cls:'al',t:'이럴 땐 바로 연락 주세요'});
+ const E=[];
+ ps.forEach(x=>{const d=x.d,n=d.t;
+  (d.today||[]).forEach(t=>E.push({s:'today',when:'당일',t,n}));
+  d.periods.forEach(p=>p.i.forEach(t=>E.push({s:'p:'+p.t,when:p.t,t,n})));
+  ['care','normal','next','call'].forEach(k=>(d[k]||[]).forEach(t=>E.push({s:k,when:'',t,n})));});
+ // topic variants
+ const tv={};E.forEach(e=>{const tp=topicOf(e.t);if(!tp)return;e.tp=tp;(tv[tp]=tv[tp]||new Set()).add(e.t);});
+ const multi=tp=>tp&&tv[tp].size>1, done=new Set();
+ const html=SECS.map(S=>{
+  const items=[];const plain=new Map();
+  E.filter(e=>e.s===S.k).forEach(e=>{
+   if(multi(e.tp)){if(done.has(e.tp))return;done.add(e.tp);
+    const g=new Map();E.filter(x=>x.tp===e.tp).forEach(x=>{const key=(x.when&&x.when!=='당일'?'['+x.when+'] ':x.when==='당일'?'[당일] ':'')+x.t;if(!g.has(key))g.set(key,[]);if(!g.get(key).includes(x.n))g.get(key).push(x.n);});
+    const lab=TOPICS.find(p=>p[0]===e.tp)[1];
+    items.push(`<li class="tp"><b>${esc(lab)}</b> <span class="tpn">시술마다 달라요</span><ul class="sub">${[...g.entries()].map(([t,s])=>`<li><span class="who">${esc(s.join('·'))}</span>${esc(t)}</li>`).join('')}</ul></li>`);
+   }else{if(!plain.has(e.t)){plain.set(e.t,[]);items.push(e.t);}if(!plain.get(e.t).includes(e.n))plain.get(e.t).push(e.n);}
+  });
+  if(!items.length)return '';
+  return `<div class="sec ${S.cls}"><h3><span class="tag ${S.cls}">${S.tag}</span>${esc(S.t)}</h3><ul>${items.map(it=>it.startsWith('<li')?it:`<li>${esc(it)}<span class="src">${esc(plain.get(it).join('·'))}</span></li>`).join('')}</ul></div>`;}).join('');
+ const sums=ps.filter(x=>x.d.eff||x.d.dur).map(x=>`<div><b>${esc(x.d.t)}</b><span>${x.d.eff?'효과 '+esc(x.d.eff):''}${x.d.eff&&x.d.dur?' · ':''}${x.d.dur?'유지 '+esc(x.d.dur):''}</span></div>`).join('');
+ return `<div class="multi">${esc(U.multi)}</div><section class="pc"><div class="ph"><div class="cat">받으신 시술 ${ps.length}개</div><h2>한눈에 보기</h2>${sums?`<div class="sums">${sums}</div>`:''}</div>`+html+'</section>';}
+function render(){
+ const ps=picked();
+ const pw=document.getElementById('pickwrap');
+ if(editing||!ps.length){
+  pw.innerHTML='<div class="picker">'+DATA.map(c=>`<div class="grp">${esc(c.t)}</div><div class="chips">`+c.items.map(d=>`<button data-id="${d.id}" class="${sel.has(d.id)?'on':''}">${esc(d.t)}</button>`).join('')+'</div>').join('')
+   +(ps.length?`<button class="done" id="done">선택 완료 (${ps.length}개)</button>`:'')+'</div>';
+  pw.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id);render();});
+  const dn=document.getElementById('done');if(dn)dn.onclick=()=>{editing=false;tab=null;render();window.scrollTo({top:0,behavior:'smooth'});};
+ }else{
+  pw.innerHTML=`<div class="bar"><div style="flex:1"><div class="lb">받으신 시술</div><div class="nm">${ps.map(x=>esc(x.d.t)).join(', ')}</div></div><button id="edit">변경</button></div>`;
+  document.getElementById('edit').onclick=()=>{editing=true;render();};
+ }
+ document.getElementById('lead').style.display=(editing||!ps.length)?'':'none';document.getElementById('combox').style.display=ps.length&&!editing?'':'none';
+ const tb=document.getElementById('tabs'),list=document.getElementById('list');
+ if(!ps.length){tb.innerHTML='';list.innerHTML=`<div class="empty">위에서 받으신 시술을 선택하시면<br>시술별 주의사항이 나타납니다.</div>`;}
+ else if(editing){tb.innerHTML='';list.innerHTML='';}
+ else{
+  const ids=ps.map(x=>x.d.id);if(ps.length>1)ids.unshift('_all');if(!ids.includes(tab))tab=ids[0];
+  tb.innerHTML=ids.length<2?'':ids.map(id=>id==='_all'?`<button data-t="_all" class="all ${tab==='_all'?'on':''}">한눈에 보기</button>`:`<button data-t="${id}" class="${tab===id?'on':''}">${esc(ALL.find(x=>x.d.id===id).d.t)}</button>`).join('');
+  tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  list.innerHTML=tab==='_all'?overview(ps):(x=>card(x.c,x.d))(ALL.find(x=>x.d.id===tab));
+ }
+ const p=new URLSearchParams();if(sel.size)p.set('p',[...sel].join(','));if(Q.get('d'))p.set('d',Q.get('d'));const s=p.toString().replace(/%2C/g,',');history.replaceState(null,'',s?'?'+s:location.pathname);}
+render();
+</script></body></html>
