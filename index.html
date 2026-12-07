@@ -46,15 +46,27 @@ ul.sub{margin-top:6px;background:var(--soft);border-radius:10px;padding:8px 10px
 .prio{margin-top:16px;font-size:13px;color:var(--tx);background:#fff;border:1px dashed #cdbba6;border-radius:12px;padding:10px 14px}
 .foot{text-align:center;font-family:"AppleMyungjo",serif;color:var(--gold);font-size:14px;margin-top:18px}
 .hero{position:relative}.lgbtn{position:absolute;right:12px;top:12px;font:inherit;font-size:12px;color:#d4b98a;background:transparent;border:1px solid rgba(212,185,138,.5);border-radius:999px;padding:4px 10px;cursor:pointer}
-.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.langs button{font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 10px;cursor:pointer;color:var(--ink);font-size:17px;font-weight:600}
-.langs button:active{background:#faf5ee;border-color:var(--gold)}
-.lgt{text-align:center;color:var(--sub);font-size:13.5px;line-height:1.7;margin-top:4px}
+.langs{margin-top:6px;border-top:1px solid var(--line)}
+.langs button{display:flex;align-items:center;width:100%;gap:14px;font:inherit;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:20px 6px 19px;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:background .2s}
+.langs button:active,.langs button:hover{background:#f7f1e9}
+.langs .nm{flex:1;display:flex;flex-direction:column;gap:3px}
+.langs .nm b{font-family:"Hiragino Mincho ProN","Songti SC","AppleMyungjo",Georgia,serif;font-weight:500;font-size:20px;letter-spacing:.02em}
+.langs button[lang=th] .nm b{font-family:Thonburi,sans-serif;font-weight:400;font-size:19px}
+.langs .nm small{font-size:12px;color:var(--sub);letter-spacing:.02em}
+.langs .ar{flex:none;width:30px;height:30px;border:1px solid #dccab3;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold2);font-size:15px}
+.lghead{text-align:center;padding:30px 0 18px}
+.lghead .eb{font-family:"Times New Roman",serif;font-size:11px;letter-spacing:.38em;color:var(--gold2)}
+.lghead .ln{display:block;width:34px;height:1px;background:var(--gold2);margin:12px auto}
+.lghead p{font-size:12.5px;color:var(--sub);letter-spacing:.06em;line-height:1.8}
+.lgfoot{text-align:center;margin-top:34px;font-family:"Times New Roman",serif;font-size:10.5px;letter-spacing:.32em;color:#b9a891}
+#langpage{padding-bottom:30px}
+body.lgmode .hero{padding:54px 18px 46px}body.lgmode .hero .logo{font-size:19px;letter-spacing:.42em}body.lgmode .hero h1{font-size:13px;font-family:"Times New Roman",serif;letter-spacing:.42em;color:#bfa57a;margin-top:14px}
+body.lgmode .hero:after{content:"";display:block;width:40px;height:1px;background:#b8955f;margin:16px auto 0;opacity:.7}
 html[lang=th] body{line-height:1.8}
 </style></head><body>
 <div class="hero"><div class="logo">MUSE CLINIC</div><h1 id="h1">Aftercare</h1><button class="lgbtn" id="lgbtn" style="display:none"></button></div>
 <div class="wrap">
-<div id="langpage"><p class="lgt">언어를 선택해 주세요 · Select your language<br>请选择语言 · 請選擇語言 · 言語を選択してください · กรุณาเลือกภาษา</p><div class="langs" id="langs"></div></div>
+<div id="langpage"><div class="lghead"><div class="eb">LANGUAGE</div><span class="ln"></span><p>언어를 선택해 주세요 · Select your language</p></div><div class="langs" id="langs"></div><div class="lgfoot">GANGNAM · SEOUL</div></div>
 <div id="main" style="display:none">
 <p class="lead" id="lead"></p>
 <div id="pickwrap"></div><div id="tabs" class="tabs"></div><div id="list"></div>
@@ -73,7 +85,7 @@ function setLang(l){lang=l;if(!l)return;const L=ALLD[l];U=L.ui;DATA=L.g;TOP=L.to
  $('lead').innerHTML=esc(U.lead1)+'<br>'+esc(U.lead2);$('ct').textContent=U.common_title;$('et').textContent=U.em_title;
  $('cl').innerHTML=U.cl.map(i=>`<li>${esc(i)}</li>`).join('');$('el').innerHTML=U.el.map(i=>`<li>${esc(i)}</li>`).join('');
  $('kk').innerHTML=esc(U.contact_web).replace('{name}',`<b>${esc(U.contact_id)}</b>`);$('foot').textContent=U.foot;}
-$('langs').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}">${esc(n)}</button>`).join('');
+$('langs').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" lang="${c}"><span class="nm"><b>${esc(n)}</b><small>${esc(ALLD[c].ui.page_title)}</small></span><span class="ar">›</span></button>`).join('');
 $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);editing=true;tab=null;history.pushState({s:'pick'},'',location.href);render();window.scrollTo({top:0});});
 $('lgbtn').onclick=()=>{lang=null;history.pushState({s:'lang'},'',location.href);render();window.scrollTo({top:0});};
 const ul=a=>`<ul>${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
@@ -117,7 +129,8 @@ function overview(ps){
 function render(){
  const p=new URLSearchParams();if(lang)p.set('l',lang);if(lang&&sel.size)p.set('p',[...sel].join(','));const s=p.toString().replace(/%2C/g,',');history.replaceState(history.state,'',s?'?'+s:location.pathname);
  $('langpage').style.display=lang?'none':'';$('main').style.display=lang?'':'none';$('lgbtn').style.display=lang?'':'none';
- if(!lang){$('h1').textContent='Aftercare';document.documentElement.lang='ko';return;}
+ document.body.classList.toggle('lgmode',!lang);
+ if(!lang){$('h1').textContent='AFTERCARE GUIDE';document.documentElement.lang='ko';return;}
  const ps=picked(),pw=$('pickwrap');
  if(editing||!ps.length){
   pw.innerHTML='<div class="picker"><div class="opts">'+ALL.map(({c,d})=>`<button data-id="${d.id}" class="${sel.has(d.id)?'on':''}"><span class="n">${c.t}</span><span class="t">${esc(d.t)}<small>${esc(d.s)}</small></span><span class="cb"></span></button>`).join('')+'</div>'
