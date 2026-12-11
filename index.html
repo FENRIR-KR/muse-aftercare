@@ -32,6 +32,8 @@ ul{list-style:none}li{position:relative;padding-left:15px;margin-bottom:7px;font
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;font:inherit;font-size:13.5px;border:0;background:#efe7dc;color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
 .tabs button.on{background:var(--ink);color:#fff}.tabs button.all{font-weight:600}
+.tabs button .x{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:-4px -8px -4px 6px;border-radius:50%;background:rgba(0,0,0,.08);font-size:14px;line-height:1;vertical-align:middle}
+.tabs button.on .x{background:rgba(255,255,255,.22)}
 .src{display:inline-block;font-size:11px;color:var(--gold);background:#f4ece1;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .sums{display:flex;flex-direction:column;gap:6px;margin-top:10px}.sums div{display:flex;justify-content:space-between;background:var(--soft);border-radius:10px;padding:7px 12px;font-size:13.5px}.sums b{color:var(--ink)}.sums span{color:var(--sub)}
 li.tp{padding-left:15px}li.tp>b{color:var(--ink)}.tpn{font-size:11px;color:#a0524a;background:#f6e3e0;border-radius:6px;padding:0 6px;margin-left:4px}
@@ -147,8 +149,8 @@ function render(){
  else if(editing){tb.innerHTML='';list.innerHTML='';}
  else{
   const ids=ps.map(x=>x.d.id);if(ps.length>1)ids.unshift('_all');if(!ids.includes(tab))tab=ids[0];
-  tb.innerHTML=ids.length<2?'':ids.map(id=>id==='_all'?`<button data-t="_all" class="all ${tab==='_all'?'on':''}">${esc(U.overview)}</button>`:`<button data-t="${id}" class="${tab===id?'on':''}">${(x=>x.c.t+' '+esc(x.d.t))(ALL.find(x=>x.d.id===id))}</button>`).join('');
-  tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  tb.innerHTML=ids.length<2?'':ids.map(id=>id==='_all'?`<button data-t="_all" class="all ${tab==='_all'?'on':''}">${esc(U.overview)}</button>`:`<button data-t="${id}" class="${tab===id?'on':''}">${(x=>x.c.t+' '+esc(x.d.t))(ALL.find(x=>x.d.id===id))}<span class="x" data-x="${id}" role="button" aria-label="remove">×</span></button>`).join('');
+  tb.querySelectorAll('button').forEach(b=>b.onclick=e=>{const x=e.target.closest('.x');if(x){sel.delete(x.dataset.x);if(tab===x.dataset.x)tab='_all';}else tab=b.dataset.t;render();});
   list.innerHTML=`<p class="prio">${esc(U.prio)}</p>`+(tab==='_all'?overview(ps):(x=>card(x.c,x.d))(ALL.find(x=>x.d.id===tab)));
  }}
 window.addEventListener('popstate',()=>{const st=(history.state||{}).s;
